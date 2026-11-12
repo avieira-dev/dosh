@@ -268,6 +268,8 @@ func (ed *Editor) ReplaceAll() int {
 
 	if count > 0 {
 		ed.Dirty = true
+		ed.Column = normalizeGraphemeColumn(ed.Lines[ed.Row].Content, ed.Column)
+		ed.DesiredColumn = ed.Column
 	}
 
 	return count
@@ -508,6 +510,8 @@ func (ed *Editor) Enter() {
 }
 
 func (ed *Editor) moveVertical(delta int) {
+	ed.lastAction = ""
+
 	if !ed.selecting {
 		ed.ClearSelection()
 	}
@@ -567,6 +571,8 @@ func (ed *Editor) Scroll(size terminal.Size) {
 }
 
 func (ed *Editor) MoveLeft() {
+	ed.lastAction = ""
+
 	if !ed.selecting {
 		ed.ClearSelection()
 	}
@@ -584,6 +590,8 @@ func (ed *Editor) MoveLeft() {
 }
 
 func (ed *Editor) MoveRight() {
+	ed.lastAction = ""
+
 	if !ed.selecting {
 		ed.ClearSelection()
 	}
@@ -599,6 +607,8 @@ func (ed *Editor) MoveRight() {
 }
 
 func (ed *Editor) MoveWordLeft() {
+	ed.lastAction = ""
+
 	if !ed.selecting {
 		ed.ClearSelection()
 	}
@@ -623,6 +633,8 @@ func (ed *Editor) MoveWordLeft() {
 }
 
 func (ed *Editor) MoveWordRight() {
+	ed.lastAction = ""
+
 	if !ed.selecting {
 		ed.ClearSelection()
 	}
@@ -647,6 +659,8 @@ func (ed *Editor) MoveWordRight() {
 }
 
 func (ed *Editor) Home() {
+	ed.lastAction = ""
+
 	if !ed.selecting {
 		ed.ClearSelection()
 	}
@@ -659,6 +673,8 @@ func (ed *Editor) Home() {
 }
 
 func (ed *Editor) End() {
+	ed.lastAction = ""
+
 	if !ed.selecting {
 		ed.ClearSelection()
 	}
