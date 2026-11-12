@@ -51,7 +51,7 @@ Dosh currently provides basic text editing capabilities, including character ins
 
 <p align="center">
     <em>Dosh running in the terminal</em><br>
-    <img src="./assets/screenshots/screenshot-01.png" alt="Dosh terminal text editor displaying Hello, World!" width="100%"/>
+    <img src="./assets/screenshots/screenshot-01.png" alt="Dosh terminal text editor" width="100%"/>
 </p>
 
 ---
@@ -185,7 +185,7 @@ Dosh currently provides basic text editing capabilities, including character ins
 | History module            | ████████████████████ `100%` |
 | Rendering abstraction     | ░░░░░░░░░░░░░░░░░░░░ `0%`   |
 | Input command abstraction | ░░░░░░░░░░░░░░░░░░░░ `0%`   |
-| Automated tests           | ░░░░░░░░░░░░░░░░░░░░ `0%`   |
+| Automated tests           | ████████████████████ `100%` |
 
 ### Future
 
@@ -203,29 +203,38 @@ Dosh currently provides basic text editing capabilities, including character ins
 
 ```text
 dosh/
-
 ├── cmd/
 │   └── dosh/
 │       └── main.go
 ├── internal/
 │   ├── clipboard/
-│   │   └── clipboard.go
+│   │   ├── clipboard.go
+│   │   └── clipboard_test.go
 │   ├── editor/
 │   │   ├── editor.go
 │   │   ├── grapheme.go
+│   │   ├── grapheme_test.go
+│   │   ├── helpers_test.go
 │   │   ├── history.go
+│   │   ├── history_test.go
 │   │   ├── line.go
-│   │   └── selection.go
-│   │   └── wrap.go
+│   │   ├── search_test.go
+│   │   ├── selection.go
+│   │   ├── selection_test.go
+│   │   ├── wrap.go
+│   │   └── wrap_test.go
 │   ├── file/
-│   │   └── file.go
+│   │   ├── file.go
+│   │   └── file_test.go
 │   ├── input/
 │   │   ├── input.go
 │   │   ├── key.go
-│   │   └── parser.go
+│   │   ├── parser.go
+│   │   └── parser_test.go
 │   └── terminal/
 │       ├── colors.go
-│       └── screen.go
+│       ├── screen.go
+│       └── screen_test.go
 ├── .gitignore
 ├── go.mod
 ├── go.sum
@@ -267,14 +276,11 @@ go run ./cmd/dosh path/to/file.txt
 
 ### Test
 
-To verify that the project builds successfully:
+To run the automated test suite:
 
 ```bash
 go test ./...
 ```
-
-> [!NOTE]  
-> Automated tests are still planned and will be added as the project evolves.
 
 ---
 
